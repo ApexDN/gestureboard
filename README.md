@@ -90,9 +90,15 @@ webcam ──► <video> (mirrored, CSS only)
 ## Privacy
 
 The camera stream never leaves the machine. Inference runs in your browser via
-WebAssembly/WebGL, and there is no backend, analytics or upload path anywhere in the
-app. The app ships its own copy of the MediaPipe model and WASM runtime under
-`public/`.
+WebAssembly/WebGL, and there is no backend or analytics in the app. The app ships its
+own copy of the MediaPipe model and WASM runtime under `public/`, and fonts are
+self-hosted, so there are no requests to third parties.
+
+The bundled MediaPipe runtime contains an optional anonymous-usage logger that would
+POST to Google. The **production build** (and `npm run preview`) adds a
+`Content-Security-Policy` that allows `connect-src 'self'` only, so that ping — and
+any other outbound request — is blocked by the browser itself. The dev server omits
+the CSP because Vite's hot reload needs inline scripts and websockets.
 
 ## Project layout
 
